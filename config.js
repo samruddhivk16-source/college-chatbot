@@ -1,0 +1,2 @@
+
+const API_KEY = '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';

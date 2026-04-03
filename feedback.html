@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback - UTU</title>
+<link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+<section class="header">
+    <nav>
+        <div class="logo"><span>🎓</span>UTU</div>
+
+        <div class="nav-links" id="navLinks">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="feedback.html">FEEDBACK</a></li>
+            </ul>
+        </div>
+
+        <div class="menu-icon" onclick="showMenu()">☰</div>
+    </nav>
+
+<div class="text-box glass-box feedback-box">
+    <h1>Feedback</h1>
+
+    <form onsubmit="submitForm(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="msg"></p>
+</div>
+</section>
+
+<script>
+function submitForm(e){
+    e.preventDefault();
+    document.getElementById("msg").innerText = "✅ Thank you for your feedback!";
+}
+
+// SHOW MENU
+function showMenu(){
+    document.getElementById("navLinks").style.right = "0";
+}
+
+// HIDE MENU WHEN CLICK OUTSIDE
+document.addEventListener("click", function(e){
+    let nav = document.getElementById("navLinks");
+    if(!nav.contains(e.target) && !e.target.classList.contains("menu-icon")){
+        nav.style.right = "-200px";
+    }
+});
+</script>
+
+</body>
+</html>
